@@ -10,7 +10,7 @@ SUPPORTED_LANGUAGES = {"python", "java", "javascript"}
 
 
 @app.get("/file", response_class=JSONResponse)
-def read_file(language: str, filename: str) -> str:
+def read_file(language: str, filename: str) -> dict:
     """
     Returns the raw text content of a source file.
 
