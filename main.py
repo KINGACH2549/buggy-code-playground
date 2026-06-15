@@ -1,6 +1,6 @@
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 
 app = FastAPI(title="Code Reader Tool")
 
@@ -9,7 +9,7 @@ FILES_DIR = Path(__file__).parent / "code_files"
 SUPPORTED_LANGUAGES = {"python", "java", "javascript"}
 
 
-@app.get("/file", response_class=PlainTextResponse)
+@app.get("/file", response_class=JSONResponse)
 def read_file(language: str, filename: str) -> str:
     """
     Returns the raw text content of a source file.
@@ -38,7 +38,7 @@ def read_file(language: str, filename: str) -> str:
             detail=f"File '{filename}' not found in '{language}' directory.",
         )
 
-    return file_path.read_text(encoding="utf-8")
+    return {"content":file_path.read_text(encoding="utf-8")}
 
 
 if __name__ == "__main__":
